@@ -1,0 +1,6 @@
+{
+  "name": "HarvestDirect",
+  "description": "Order seasonal vegetables, orchard fruits, and farmstead staples directly from local growers—picked at dawn and delivered the same day.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

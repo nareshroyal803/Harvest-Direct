@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "StorePaymentAccount": {
+      "title": "StorePaymentAccount",
+      "description": "Merchant receiving bank and UPI account details shown to customers during checkout.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accountHolderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "bankName": { "type": "string", "maxLength": 100 },
+        "accountNumber": { "type": "string", "maxLength": 40 },
+        "ifscCode": { "type": "string", "maxLength": 20 },
+        "paymentNote": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["businessName", "accountHolderName", "upiId", "bankName", "accountNumber", "ifscCode", "paymentNote", "updatedAt", "updatedByUid"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Farm produce item available in the HarvestDirect Storefront.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Vegetables", "Fruits", "Grains & Dairy"] },
+        "farm": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "price": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "badge": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "inStock": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "farm", "price", "unit", "badge", "image", "inStock", "updatedAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Saved customer contact and delivery address for fast checkout.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 25 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "phone", "address", "updatedAt"]
+    },
+    "DirectOrder": {
+      "title": "DirectOrder",
+      "description": "Customer purchase order synced across Customer, Store, Delivery, and Owner portals.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 25 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "Bank Transfer", "Cash on Delivery"] },
+        "paymentReference": { "type": "string", "maxLength": 100 },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "farmerPayout": { "type": "number" },
+        "status": { "type": "string", "enum": ["Confirmed", "Harvested", "Out for Delivery", "Delivered", "Cancelled"] },
+        "assignedDriverUid": { "type": "string", "maxLength": 128 },
+        "assignedDriverName": { "type": "string", "maxLength": 100 },
+        "deliveryNote": { "type": "string", "maxLength": 300 },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "hasLiveLocation": { "type": "boolean" },
+        "locationUpdatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerUid",
+        "customerName",
+        "phone",
+        "address",
+        "paymentMethod",
+        "paymentReference",
+        "itemsSummary",
+        "itemCount",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "farmerPayout",
+        "status",
+        "assignedDriverUid",
+        "assignedDriverName",
+        "deliveryNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DriverMember": {
+      "title": "DriverMember",
+      "description": "Authorized delivery partner account registered by the store owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 25 },
+        "vehicle": { "type": "string", "maxLength": 60 },
+        "active": { "type": "boolean" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "phone", "vehicle", "active", "addedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized store manager or owner account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "store_manager"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StorePaymentAccount" },
+      "description": "Merchant payout account settings (paymentAccount document) readable at checkout and writable only by owner/admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Store produce catalog readable publicly and managed by store/owner admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Customer private delivery profile isolated to the owning user and admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/DirectOrder" },
+      "description": "Customer purchase orders readable by the ordering customer, assigned/pickup delivery partner, and store/owner admins."
+    },
+    "/drivers/{driverUid}": {
+      "schema": { "$ref": "#/entities/DriverMember" },
+      "description": "Registered delivery partner profiles managed by store/owner admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized store managers and owner access list."
+    }
+  }
+}

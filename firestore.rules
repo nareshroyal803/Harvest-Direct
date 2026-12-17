@@ -1,0 +1,380 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'nareshroyal803@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isDriver() {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/drivers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/drivers/$(request.auth.uid)).data.active == true;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidStorePaymentAccount(data) {
+      return data.keys().hasAll([
+        'businessName',
+        'accountHolderName',
+        'upiId',
+        'bankName',
+        'accountNumber',
+        'ifscCode',
+        'paymentNote',
+        'updatedAt',
+        'updatedByUid'
+      ])
+      && data.keys().hasOnly([
+        'businessName',
+        'accountHolderName',
+        'upiId',
+        'bankName',
+        'accountNumber',
+        'ifscCode',
+        'paymentNote',
+        'updatedAt',
+        'updatedByUid'
+      ])
+      && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 100
+      && data.accountHolderName is string && data.accountHolderName.size() >= 1 && data.accountHolderName.size() <= 100
+      && data.upiId is string && data.upiId.size() <= 100
+      && data.bankName is string && data.bankName.size() <= 100
+      && data.accountNumber is string && data.accountNumber.size() <= 40
+      && data.ifscCode is string && data.ifscCode.size() <= 20
+      && data.paymentNote is string && data.paymentNote.size() <= 300
+      && (data.upiId.size() > 0 || (data.bankName.size() > 0 && data.accountNumber.size() > 0 && data.ifscCode.size() > 0))
+      && data.updatedAt is timestamp
+      && data.updatedByUid is string && isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+        'name',
+        'category',
+        'farm',
+        'price',
+        'unit',
+        'badge',
+        'image',
+        'inStock',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'name',
+        'category',
+        'farm',
+        'price',
+        'unit',
+        'badge',
+        'image',
+        'inStock',
+        'updatedAt'
+      ])
+      && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+      && data.category in ['Vegetables', 'Fruits', 'Grains & Dairy']
+      && data.farm is string && data.farm.size() >= 1 && data.farm.size() <= 120
+      && data.price is number && data.price > 0 && data.price <= 100000
+      && data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 20
+      && data.badge is string && data.badge.size() >= 1 && data.badge.size() <= 50
+      && data.image is string && data.image.size() >= 1 && data.image.size() <= 1000
+      && data.inStock is bool
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'phone', 'address', 'updatedAt'])
+      && data.keys().hasOnly(['uid', 'name', 'phone', 'address', 'updatedAt'])
+      && data.uid is string && isValidId(data.uid)
+      && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+      && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 25
+      && data.address is string && data.address.size() >= 5 && data.address.size() <= 400
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderNumber',
+        'customerUid',
+        'customerName',
+        'phone',
+        'address',
+        'paymentMethod',
+        'paymentReference',
+        'itemsSummary',
+        'itemCount',
+        'subtotal',
+        'deliveryFee',
+        'total',
+        'farmerPayout',
+        'status',
+        'assignedDriverUid',
+        'assignedDriverName',
+        'deliveryNote',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'orderNumber',
+        'customerUid',
+        'customerName',
+        'phone',
+        'address',
+        'paymentMethod',
+        'paymentReference',
+        'itemsSummary',
+        'itemCount',
+        'subtotal',
+        'deliveryFee',
+        'total',
+        'farmerPayout',
+        'status',
+        'assignedDriverUid',
+        'assignedDriverName',
+        'deliveryNote',
+        'driverLat',
+        'driverLng',
+        'hasLiveLocation',
+        'locationUpdatedAt',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 30
+      && data.customerUid is string && isValidId(data.customerUid)
+      && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100
+      && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 25
+      && data.address is string && data.address.size() >= 5 && data.address.size() <= 400
+      && data.paymentMethod in ['UPI', 'Bank Transfer', 'Cash on Delivery']
+      && data.paymentReference is string && data.paymentReference.size() <= 100
+      && data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 600
+      && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 500
+      && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 1000000
+      && data.deliveryFee is number && data.deliveryFee >= 0 && data.deliveryFee <= 10000
+      && data.total is number && data.total > 0 && data.total <= 1010000
+      && data.farmerPayout is number && data.farmerPayout >= 0 && data.farmerPayout <= 1000000
+      && data.status in ['Confirmed', 'Harvested', 'Out for Delivery', 'Delivered', 'Cancelled']
+      && data.assignedDriverUid is string && data.assignedDriverUid.size() <= 128
+      && data.assignedDriverName is string && data.assignedDriverName.size() <= 100
+      && data.deliveryNote is string && data.deliveryNote.size() <= 300
+      && (!data.keys().hasAny(['driverLat']) || (data.driverLat is number && data.driverLat >= -90 && data.driverLat <= 90))
+      && (!data.keys().hasAny(['driverLng']) || (data.driverLng is number && data.driverLng >= -180 && data.driverLng <= 180))
+      && (!data.keys().hasAny(['hasLiveLocation']) || data.hasLiveLocation is bool)
+      && (!data.keys().hasAny(['locationUpdatedAt']) || data.locationUpdatedAt is timestamp)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidDriverMember(data) {
+      return data.keys().hasAll(['uid', 'name', 'phone', 'vehicle', 'active', 'addedAt'])
+      && data.keys().hasOnly(['uid', 'name', 'phone', 'vehicle', 'active', 'addedAt'])
+      && data.uid is string && isValidId(data.uid)
+      && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+      && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 25
+      && data.vehicle is string && data.vehicle.size() <= 60
+      && data.active is bool
+      && data.addedAt is timestamp;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll(['email', 'role', 'addedAt'])
+      && data.keys().hasOnly(['email', 'role', 'addedAt'])
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+      && data.role in ['owner', 'store_manager']
+      && data.addedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Storefront connection health-check document
+    match /test/{docId} {
+      allow get: if isValidId(docId) && docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Merchant payout account details shown at checkout
+    match /storeSettings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'paymentAccount';
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && settingId == 'paymentAccount'
+        && isValidStorePaymentAccount(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && settingId == 'paymentAccount'
+        && isValidStorePaymentAccount(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Store produce catalog
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // Customer private delivery profile
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time;
+      allow delete: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    // Direct purchase orders (Customer, Store, Delivery Partner, Owner)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (
+        existing().customerUid == request.auth.uid ||
+        isAdmin() ||
+        (isDriver() && (existing().status == 'Harvested' || existing().assignedDriverUid == request.auth.uid))
+      );
+      allow list: if isSignedIn() && (
+        resource.data.customerUid == request.auth.uid ||
+        isAdmin() ||
+        (isDriver() && (resource.data.status == 'Harvested' || resource.data.assignedDriverUid == request.auth.uid))
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().customerUid == request.auth.uid
+        && incoming().status == 'Confirmed'
+        && incoming().assignedDriverUid == ''
+        && incoming().assignedDriverName == ''
+        && incoming().deliveryNote == ''
+        && incoming().keys().hasAll(['driverLat', 'driverLng', 'hasLiveLocation', 'locationUpdatedAt'])
+        && incoming().driverLat == 0
+        && incoming().driverLng == 0
+        && incoming().hasLiveLocation == false
+        && incoming().locationUpdatedAt == request.time
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().customerUid == existing().customerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().customerUid == request.auth.uid
+            && existing().status == 'Confirmed'
+            && incoming().status == 'Cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) ||
+          (
+            isDriver()
+            && existing().status == 'Harvested'
+            && (existing().assignedDriverUid == '' || existing().assignedDriverUid == request.auth.uid)
+            && incoming().status == 'Out for Delivery'
+            && incoming().assignedDriverUid == request.auth.uid
+            && incoming().assignedDriverName.size() >= 1
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'assignedDriverUid', 'assignedDriverName', 'updatedAt'])
+          ) ||
+          (
+            isDriver()
+            && existing().status == 'Out for Delivery'
+            && existing().assignedDriverUid == request.auth.uid
+            && incoming().status == 'Out for Delivery'
+            && incoming().hasLiveLocation == true
+            && incoming().keys().hasAll(['driverLat', 'driverLng', 'hasLiveLocation', 'locationUpdatedAt'])
+            && incoming().locationUpdatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['driverLat', 'driverLng', 'hasLiveLocation', 'locationUpdatedAt', 'updatedAt'])
+          ) ||
+          (
+            isDriver()
+            && existing().status == 'Out for Delivery'
+            && existing().assignedDriverUid == request.auth.uid
+            && incoming().status == 'Delivered'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'deliveryNote', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // Registered Delivery Partners
+    match /drivers/{driverUid} {
+      allow get: if isValidId(driverUid) && isSignedIn() && (request.auth.uid == driverUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(driverUid)
+        && isValidDriverMember(incoming())
+        && incoming().uid == driverUid
+        && incoming().addedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(driverUid)
+        && isValidDriverMember(incoming())
+        && incoming().uid == existing().uid
+        && incoming().addedAt == existing().addedAt;
+      allow delete: if isAdmin() && isValidId(driverUid);
+    }
+
+    // Store & Owner access list
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isSignedIn() && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(adminUid)
+        && isValidAdminMember(incoming())
+        && incoming().addedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(adminUid)
+        && isValidAdminMember(incoming())
+        && incoming().addedAt == existing().addedAt;
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+  }
+}

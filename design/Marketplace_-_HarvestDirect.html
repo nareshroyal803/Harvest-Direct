@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace — HarvestDirect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="80eb2cf8dfc06519===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#2D6A4F',
+        'soft-cream': '#F8F9FA',
+        'warm-terracotta': '#E07A5F',
+        'primary': '#2D6A4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF3EB',
+        'on-primary-container': '#0E5138',
+        'accent': '#E07A5F',
+        'on-accent': '#191C1D',
+        'accent-container': '#FFEDE9',
+        'on-accent-container': '#7C2E19',
+        'surface': '#F8F9FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F1F2',
+        'surface-container': '#E1E3E4',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#454748',
+        'outline': '#707973',
+        'outline-variant': '#DBE5DD',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="root" class="min-h-screen flex flex-col"></div>
+
+  <script data-stitch-original-script="640d7994b38dd863===../../images/prod_tomatoes.jpg|||04720fe8da1059a2===../../images/prod_mangoes.jpg|||59a72347104755e4===../../images/prod_honey.jpg|||640d7994b38dd863===../../images/prod_tomatoes.jpg|||04720fe8da1059a2===../../images/prod_mangoes.jpg|||a4e98f3fee5ad86b===../../images/prod_spinach.jpg|||59a72347104755e4===../../images/prod_honey.jpg|||38c8a83c9312afa5===../../images/prod_potatoes.jpg|||cad4278ad769d096===../../images/prod_okra.jpg|||70fa80cec058e73c===../../images/prod_millet.jpg|||6db9c053f0a5630b===../../images/prod_ghee.jpg|||22ce610695346029===../../images/prod_bananas.jpg">
+    (function () {
+      const e = React.createElement;
+      const { useState, useEffect } = React;
+
+      const STORAGE_KEY = 'harvestdirect_cart_v1';
+      const DEFAULT_CART = [
+        { id: 'tomatoes', name: 'Organic Tomatoes', farm: 'Ramesh Farms, Kolar', price: 60, unit: 'kg', qty: 2, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBTO1_bz6BH5C1qK_T1bZHR1Q1JlJTrKIeOSXtcTn0MRdsIjLYx8dJm6mOdpA0yFkOrKEuwuvwbbKg6qTLlOsWR7jh2RcarjlXunxOoWGhCbTUqVqkJG17gD7uaNNQ_ONcGW7rx_VKLNE47-sehQbAHgKaQg-KlGQhLpiZ5ih0fyU9yq5NwbPeNyuLzFS1XEVVIUQD6zw44tvTrMv3RslRt_uFKU0f4-2HKbZEjNBO_hEtmH12B2V4' },
+        { id: 'mangoes', name: 'Alphonso Mangoes', farm: 'Suresh Orchards, Ratnagiri', price: 320, unit: 'kg', qty: 1, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAy5cCygMuqHjOGjXYtL3w38oX-9l1yj90K8p_hziwQ5MTGtbrMW9MZcvBeOK3AgxIscMzwR9P4Xg1806G4monQjR9sAg89EbTvLknRpHao-SOi9ZTl0hm9CG9bPxBAillxxeJFJsEbxn0jfy89i0haV0saQcPRkTy5MBH_AkFfy3tergIf2SuJZcdhRVapqAQHjBtGnJvj_-UILKuVaJvRq6P0b42btQW6cfFfleUR0avq7O33AA' },
+        { id: 'honey', name: 'Raw Honey', farm: 'Kavita Apiary, Coorg', price: 420, unit: 'kg', qty: 1, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDTWfEdY_mms7cHX117xBqyCzl65ajh5PqaeWVMTL7nuSd0LVcFKd_JohY7_xrxnPayacejtciqjVasm5LXvTj-frVgW31ZSkvljmQ3-_IvuaUP3Qk8lR8RcrAFzunUQXOxWlw0dCU0_RiFUTrWzOeLDuyprAsVhrSaVdXoVObinNyxg-sy819QS_LwaRBdr3szx1AootkRCFcDCVApGa4VlQ0M-04gjU-WW35LMW0NuXnJR8I' }
+      ];
+
+      function readCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return DEFAULT_CART;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : DEFAULT_CART;
+        } catch (err) {
+          return DEFAULT_CART;
+        }
+      }
+
+      function writeCart(cart) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        } catch (err) {}
+      }
+
+      const CATEGORIES = ['All', 'Vegetables', 'Fruits', 'Grains & Dairy'];
+
+      const PRODUCTS = [
+        { id: 'tomatoes', name: 'Organic Tomatoes', category: 'Vegetables', farm: 'Ramesh Farms, Kolar', price: 60, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBTO1_bz6BH5C1qK_T1bZHR1Q1JlJTrKIeOSXtcTn0MRdsIjLYx8dJm6mOdpA0yFkOrKEuwuvwbbKg6qTLlOsWR7jh2RcarjlXunxOoWGhCbTUqVqkJG17gD7uaNNQ_ONcGW7rx_VKLNE47-sehQbAHgKaQg-KlGQhLpiZ5ih0fyU9yq5NwbPeNyuLzFS1XEVVIUQD6zw44tvTrMv3RslRt_uFKU0f4-2HKbZEjNBO_hEtmH12B2V4' },
+        { id: 'mangoes', name: 'Alphonso Mangoes', category: 'Fruits', farm: 'Suresh Orchards, Ratnagiri', price: 320, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAy5cCygMuqHjOGjXYtL3w38oX-9l1yj90K8p_hziwQ5MTGtbrMW9MZcvBeOK3AgxIscMzwR9P4Xg1806G4monQjR9sAg89EbTvLknRpHao-SOi9ZTl0hm9CG9bPxBAillxxeJFJsEbxn0jfy89i0haV0saQcPRkTy5MBH_AkFfy3tergIf2SuJZcdhRVapqAQHjBtGnJvj_-UILKuVaJvRq6P0b42btQW6cfFfleUR0avq7O33AA' },
+        { id: 'spinach', name: 'Farm Fresh Spinach', category: 'Vegetables', farm: 'Lakshmi Greens, Hosur', price: 45, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCt6bT-CW8S9IkSu2KLpMmh6FmVz-77F2cc55s0WUOW7GPmtj_8mtxrECpaKWYE3OTB3wOuNpuGKXq7IE3199zUlElgtWLx0Y3W2QSTV6aESKTX11VpSPmDrA1D0J6jGCPBzxd6tAS_Xj6Ka8jhDjQ4-eWYg1ws5r6n3Bvaerr0U77N15wkUzNh8Ad5ma95bYQ45y6ep8mUPWgttDCxnTRxEdNxsaXeptyk68AacJ2FSwiPXLIJ' },
+        { id: 'honey', name: 'Raw Honey', category: 'Grains & Dairy', farm: 'Kavita Apiary, Coorg', price: 420, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDTWfEdY_mms7cHX117xBqyCzl65ajh5PqaeWVMTL7nuSd0LVcFKd_JohY7_xrxnPayacejtciqjVasm5LXvTj-frVgW31ZSkvljmQ3-_IvuaUP3Qk8lR8RcrAFzunUQXOxWlw0dCU0_RiFUTrWzOeLDuyprAsVhrSaVdXoVObinNyxg-sy819QS_LwaRBdr3szx1AootkRCFcDCVApGa4VlQ0M-04gjU-WW35LMW0NuXnJR8I' },
+        { id: 'potatoes', name: 'Baby Red Potatoes', category: 'Vegetables', farm: 'Ramesh Farms, Kolar', price: 52, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAKGlggsR-zCRbRn2ut5f5y8bOYNgderM3TZBH7cHMUcA0dx-xp77P_iQ6nEMxdDtN9VBn_eRIxsElVQESF3eMprAVkaT4YavxcVP8BPrbU0xxcKiEcF1wNjiIYYNdYY6-TBmK_CcZ-h7ac-FlwAA8H7JHVclbwVCjUGqKkZS88V_rySNUIaXf4zYlj44OmzBOHV0ERJ6AxKQArkEfAnayHkZNRT8fqhR5c9AXZ5QhCqn7YziiC-dMN' },
+        { id: 'okra', name: 'Tender Green Okra', category: 'Vegetables', farm: 'Lakshmi Greens, Hosur', price: 58, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrByWrI4HswykgBX_Nj6x5NfKtB6aatswxbS1aEJcaAdzguj02S3tCWK8UhgJUKVKtfA-3axBtG4DT0bKEJn8-krwaKheEOkgsZvoEAzoAuM9EWPXGx1slvzZftdhRASeyOa9osd6DiJ4IlN7AwU0L8UnY0TYhIVI5B17-RapcJ4VJVDjrQCpz6JJx5tFbpuszUYVVazNlMaYUAW3L5LB-MLNs5k-ZyQlD_Mu7v3OYxomqJb' },
+        { id: 'millet', name: 'Organic Foxtail Millet', category: 'Grains & Dairy', farm: 'Kavita Farmstead, Coorg', price: 140, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBAgW7--BBFMypnXHMXHqPtyo3OwUzc5qkWkftt_xYxBDdc3v18GK4DCfv5naf_C4PDugITSgPgoBdRkirvUhmmgN8h0OHog55VrbD3h5KknwGpchdRQ0SkbkgNynfQ9nE8yMymjhXa-mCFCRoh1zQ_wO2MYDNysQbLW-JSwUGAjAZFhtCgamIruV1c88XEbDF66_LT6Quji7kRQ12ojH-xfYux6wV7FavMDUCsuAagE9qPEco4' },
+        { id: 'ghee', name: 'A2 Bilona Cow Ghee', category: 'Grains & Dairy', farm: 'Kavita Farmstead, Coorg', price: 890, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCdyibnk9Yx5mICbC7Jb-7Yzxla2Z3fMo_cI9FhK82zo41YgbkiBD0GONGbGeaSGmTzFyuOzlY1yQkeZlgxtfR-uOUBTFFJAnw7ZJY534yehNG2VD9-U1Ba1ZYWKAWrO_uGMrJ64tSgU5mQXWBOp1Q8EvzlpuxyBNgObe0rpF-k79UAHG2OdL7PDK4QZStvyMpL9uAYDClX8yxs2KupnYCYvJ1fWAP5UppmrJu0AySa2ItE' },
+        { id: 'bananas', name: 'Elaichi Bananas', category: 'Fruits', farm: 'Suresh Orchards, Ratnagiri', price: 85, unit: 'kg', badge: 'Harvested Today', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBVvojSU201QECaA1PJIPeMt3ctf8yWjcT4ru1YYT0WTfXbwYfmL55pkNqU8Vpr8iAK--MsDpVHbjNC7iEFSR737wgDJ0h5PZyQBo2ilzJPBrQqPoeoEJXP5g-kyD8qe-xxzwl1nAAGADI3JTUmZFLEqcAOJUtWxsTopfb8nsmIUIBIa_VDYALazBpPOLr5GUhS0a04gMvrqAvhDV2_yXRPZy-7oZpw6qyseRIWf_KC_MhqpDywZw' }
+      ];
+
+      function Navbar({ activePage, cartCount }) {
+        const [menuOpen, setMenuOpen] = useState(false);
+        const navItems = [
+          { key: 'home', label: 'Home', href: '../home/Home.html' },
+          { key: 'marketplace', label: 'Marketplace', href: '../marketplace/Marketplace.html' },
+          { key: 'farmers', label: 'Our Farmers', href: '../our-farmers/OurFarmers.html' }
+        ];
+
+        return e('header', { className: 'sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant' },
+          e('div', { className: 'max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md' },
+            e('a', { href: '../home/Home.html', className: 'flex items-center gap-gutter-sm text-on-surface' },
+              e('span', { className: 'inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary' },
+                e('span', { className: 'material-symbols-outlined text-title-lg', 'aria-hidden': 'true' }, 'eco')
+              ),
+              e('span', { className: 'font-headline text-title-lg text-primary', 'data-design-text-token': 'title-lg' }, 'HarvestDirect')
+            ),
+            e('nav', { className: 'hidden md:flex items-center gap-gutter-sm', 'aria-label': 'Primary navigation' },
+              navItems.map(item =>
+                e('a', {
+                  key: item.key,
+                  href: item.href,
+                  className: item.key === activePage
+                    ? 'px-gutter-md py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg'
+                    : 'px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change'
+                }, e('span', { 'data-design-text-token': 'label-lg' }, item.label))
+              )
+            ),
+            e('div', { className: 'flex items-center gap-gutter-sm' },
+              e('a', {
+                href: '../cart-order/CartAndDirectOrder.html',
+                className: 'inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change'
+              },
+                e('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'shopping_basket'),
+                e('span', { 'data-design-text-token': 'label-lg' }, 'Cart'),
+                e('span', { className: 'inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-accent text-on-accent font-mono text-label-sm tabular-nums', 'data-design-text-token': 'label-sm' }, cartCount)
+              ),
+              e('button', {
+                type: 'button',
+                onClick: () => setMenuOpen(!menuOpen),
+                className: 'md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant',
+                'aria-label': 'Toggle menu',
+                'aria-expanded': menuOpen
+              }, e('span', { className: 'material-symbols-outlined text-title-lg' }, menuOpen ? 'close' : 'menu'))
+            )
+          ),
+          menuOpen && e('nav', { className: 'md:hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-md flex flex-col gap-gutter-xs' },
+            navItems.map(item =>
+              e('a', {
+                key: item.key,
+                href: item.href,
+                className: item.key === activePage
+                  ? 'px-gutter-md py-2.5 rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg'
+                  : 'px-gutter-md py-2.5 rounded-DEFAULT text-on-surface font-label text-label-lg hover:bg-surface-container-low'
+              }, item.label)
+            )
+          )
+        );
+      }
+
+      function Footer() {
+        return e('footer', { className: 'mt-auto bg-surface-container-lowest border-t border-outline-variant' },
+          e('div', { className: 'max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg' },
+            e('div', { className: 'flex flex-col gap-gutter-xs' },
+              e('div', { className: 'flex items-center gap-gutter-sm' },
+                e('span', { className: 'material-symbols-outlined text-primary text-title-lg', 'aria-hidden': 'true' }, 'eco'),
+                e('span', { className: 'font-headline text-title-lg text-on-surface', 'data-design-text-token': 'title-lg' }, 'HarvestDirect')
+              ),
+              e('p', { className: 'font-body text-body-sm text-on-surface-variant text-balance', 'data-design-text-token': 'body-sm' }, 'Direct from local partner farms to your kitchen, harvested daily.')
+            ),
+            e('nav', { className: 'flex flex-wrap items-center gap-gutter-lg font-label text-label-md text-on-surface-variant', 'aria-label': 'Footer navigation' },
+              e('a', { href: '../home/Home.html', className: 'hover:text-primary' }, 'Home'),
+              e('a', { href: '../marketplace/Marketplace.html', className: 'hover:text-primary' }, 'Marketplace'),
+              e('a', { href: '../our-farmers/OurFarmers.html', className: 'hover:text-primary' }, 'Our Farmers'),
+              e('a', { href: '../cart-order/CartAndDirectOrder.html', className: 'hover:text-primary' }, 'Cart & Direct Order')
+            )
+          )
+        );
+      }
+
+      function ProductCard({ product, onAdd }) {
+        const [qty, setQty] = useState(1);
+        const [added, setAdded] = useState(false);
+
+        function handleAddClick() {
+          onAdd(product, qty);
+          setAdded(true);
+          setTimeout(() => setAdded(false), 1400);
+        }
+
+        return e('article', {
+          'data-component-id': 'card-action',
+          'data-component-type': 'card',
+          'data-component-variant': 'action',
+          className: 'h-full bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm transition-shadow duration-state-change hover:shadow-md'
+        },
+          e('div', { className: 'flex flex-col gap-gutter-md' },
+            e('div', { className: 'relative rounded-md overflow-hidden bg-surface-container-low' },
+              e('img', { src: product.image, alt: product.name, className: 'w-full h-48 object-cover' }),
+              e('span', {
+                className: 'absolute top-2.5 left-2.5 inline-flex items-center px-gutter-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm',
+                'data-design-text-token': 'label-sm'
+              }, product.badge)
+            ),
+            e('div', { className: 'flex flex-col gap-gutter-xs' },
+              e('h2', { className: 'font-headline text-title-lg text-on-surface', 'data-design-text-token': 'title-lg' }, product.name),
+              e('p', { className: 'font-body text-body-sm text-on-surface-variant', 'data-design-text-token': 'body-sm' }, product.farm),
+              e('span', { className: 'font-mono text-mono-md text-primary tabular-nums mt-1', 'data-design-text-token': 'mono-md' }, `₹${product.price} / ${product.unit}`)
+            )
+          ),
+          e('footer', { className: 'flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant' },
+            e('div', { className: 'inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low p-1' },
+              e('button', {
+                type: 'button',
+                onClick: () => setQty(q => Math.max(1, q - 1)),
+                'aria-label': `Decrease quantity for ${product.name}`,
+                className: 'w-7 h-7 rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface-container-lowest'
+              }, e('span', { className: 'material-symbols-outlined text-body-md' }, 'remove')),
+              e('span', { className: 'w-7 text-center font-mono text-label-lg tabular-nums', 'data-design-text-token': 'label-lg' }, qty),
+              e('button', {
+                type: 'button',
+                onClick: () => setQty(q => q + 1),
+                'aria-label': `Increase quantity for ${product.name}`,
+                className: 'w-7 h-7 rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface-container-lowest'
+              }, e('span', { className: 'material-symbols-outlined text-body-md' }, 'add'))
+            ),
+            e('button', {
+              type: 'button',
+              onClick: handleAddClick,
+              'data-component-id': 'button-with-icon',
+              'data-component-type': 'button',
+              'data-component-variant': 'with-icon',
+              className: 'flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change'
+            },
+              e('span', { className: 'material-symbols-outlined text-body-md', 'aria-hidden': 'true' }, added ? 'check' : 'shopping_basket'),
+              e('span', { 'data-design-text-token': 'label-md' }, added ? 'Added' : 'Add to Cart')
+            )
+          )
+        );
+      }
+
+      function MarketplacePage() {
+        const [cart, setCart] = useState(readCart);
+        const [selectedCategory, setSelectedCategory] = useState('All');
+        const [searchQuery, setSearchQuery] = useState('');
+
+        useEffect(() => {
+          writeCart(cart);
+        }, [cart]);
+
+        const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+
+        function handleAddToCart(product, qty) {
+          setCart(prev => {
+            const existing = prev.find(i => i.id === product.id);
+            if (existing) {
+              return prev.map(i => i.id === product.id ? Object.assign({}, i, { qty: i.qty + qty }) : i);
+            }
+            return prev.concat([{
+              id: product.id,
+              name: product.name,
+              farm: product.farm,
+              price: product.price,
+              unit: product.unit,
+              qty: qty,
+              image: product.image
+            }]);
+          });
+        }
+
+        const filteredProducts = PRODUCTS.filter(p => {
+          const matchesCat = selectedCategory === 'All' || p.category === selectedCategory;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.farm.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        return e(React.Fragment, null,
+          e(Navbar, { activePage: 'marketplace', cartCount }),
+          e('main', { className: 'flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl' },
+            e('section', { className: 'flex flex-col gap-gutter-sm' },
+              e('h1', { className: 'font-display text-headline-lg-mobile md:text-headline-lg text-on-surface', 'data-design-text-token': 'headline-lg' }, 'Fresh Harvest Marketplace'),
+              e('p', { className: 'font-body text-body-md text-on-surface-variant max-w-prose', 'data-design-text-token': 'body-md' }, 'Browse today’s farm-gate produce. Every item is harvested the morning you order.')
+            ),
+
+            // Filter Bar
+            e('section', { className: 'flex flex-col md:flex-row md:items-center justify-between gap-gutter-md bg-surface-container-lowest p-gutter-md rounded-lg border border-outline-variant' },
+              e('div', { className: 'flex flex-wrap items-center gap-gutter-sm', role: 'group', 'aria-label': 'Produce categories' },
+                CATEGORIES.map(cat =>
+                  e('button', {
+                    key: cat,
+                    type: 'button',
+                    onClick: () => setSelectedCategory(cat),
+                    className: selectedCategory === cat
+                      ? 'px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+                      : 'px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container font-label text-label-md transition-colors duration-state-change'
+                  }, e('span', { 'data-design-text-token': 'label-md' }, cat))
+                )
+              ),
+              e('label', {
+                'data-component-id': 'input-field-icon',
+                'data-component-type': 'input-field',
+                'data-component-variant': 'with-icon',
+                className: 'relative flex items-center w-full md:w-80'
+              },
+                e('span', { className: 'sr-only' }, 'Search produce or farm'),
+                e('span', { className: 'material-symbols-outlined absolute left-3.5 text-on-surface-variant text-title-md pointer-events-none', 'aria-hidden': 'true' }, 'search'),
+                e('input', {
+                  type: 'search',
+                  value: searchQuery,
+                  onChange: ev => setSearchQuery(ev.target.value),
+                  placeholder: 'Search produce or farm...',
+                  className: 'w-full rounded-full border border-outline-variant bg-surface pl-10 pr-gutter-md py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none'
+                })
+              )
+            ),
+
+            // Product Grid
+            filteredProducts.length > 0
+              ? e('section', { className: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch' },
+                  filteredProducts.map(prod => e(ProductCard, { key: prod.id, product: prod, onAdd: handleAddToCart }))
+                )
+              : e('section', { className: 'bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md' },
+                  e('span', { className: 'material-symbols-outlined text-headline-lg text-on-surface-variant', 'aria-hidden': 'true' }, 'search_off'),
+                  e('p', { className: 'font-body text-body-lg text-on-surface-variant', 'data-design-text-token': 'body-lg' }, 'No produce matches your current filter.'),
+                  e('button', {
+                    type: 'button',
+                    onClick: () => { setSelectedCategory('All'); setSearchQuery(''); },
+                    className: 'px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg'
+                  }, 'Reset Filters')
+                )
+          ),
+          e(Footer, null)
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(e(MarketplacePage));
+    })();
+  </script>
+
+
+</body></html>
